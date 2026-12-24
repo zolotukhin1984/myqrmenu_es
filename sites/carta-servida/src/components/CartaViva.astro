@@ -1,0 +1,160 @@
+---
+/**
+ * La carta tal como la ve un cliente: cambia de idioma y atenúa los platos
+ * que no le convienen, igual que la carta real. Sin JavaScript se lee en español.
+ */
+import { allergens, carta, filterKeys, langs, ui } from '../data/carta'
+import { formatEuro } from '../site.config'
+
+interface Props { frame?: boolean }
+const { frame = true } = Astro.props
+const data = JSON.stringify({ allergens, carta, ui }).replaceAll('<', '\\u003c')
+---
+<carta-viva class:list={['viva', { telefono: frame }]}>
+  <script type="application/json" data-carta set:html={data} />
+  <div class="pantalla" lang="es">
+    <div class="tapa">
+      <p class="local">Bar La Plazuela</p>
+      <div class="idiomas" role="group" aria-label="Idioma de la carta">
+        {langs.map(lang => (
+          <button type="button" data-lang={lang.code} aria-pressed={lang.code === 'es' ? 'true' : 'false'} aria-label={lang.label}>{lang.code.toUpperCase()}</button>
+        ))}
+      </div>
+    </div>
+    <div class="filtro" role="group" aria-label="Alérgenos que evitas">
+      <p data-ui="avoid">{ui.avoid.es}</p>
+      <div class="fichas">
+        {filterKeys.map(key => (
+          <button type="button" data-allergen={key} aria-pressed="false">{allergens[key].es}</button>
+        ))}
+      </div>
+    </div>
+    <div class="platos" tabindex="0" role="region" aria-label="Platos">
+      {carta.map(section => (
+        <section>
+          <h3 data-section={section.id}>{section.title.es}</h3>
+          <ul>
+            {section.dishes.map(dish => (
+              <li data-dish={dish.id}>
+                <span class="fila"><span class="plato" data-name>{dish.name.es}</span><span class="precio">{formatEuro(dish.price)}</span></span>
+                <span class="apunte" data-note>{dish.note.es}</span>
+                <span class="lleva" data-contains>{dish.contains.length > 0 ? `${ui.contains.es}: ${dish.contains.map(key => allergens[key].es.toLowerCase()).join(', ')}` : ui.none.es}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+  </div>
+  <p class="oculto" aria-live="polite" data-status></p>
+</carta-viva>
+
+<script>
+  import type { AllergenKey, Dish, Lang, Section, Text } from '../data/carta'
+
+  interface Data {
+    allergens: Record<AllergenKey, Text>
+    carta: Section[]
+    ui: Record<'avoid' | 'contains' | 'traces' | 'none', Text>
+  }
+
+  class CartaViva extends HTMLElement {
+    private data!: Data
+    private current: Lang = 'es'
+    private avoid = new Set<AllergenKey>()
+
+    connectedCallback() {
+      this.data = JSON.parse(this.querySelector('[data-carta]')!.textContent!) as Data
+
+      this.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach((button) => {
+        button.addEventListener('click', () => {
+          this.current = button.dataset.lang as Lang
+          this.render()
+        })
+      })
+
+      this.querySelectorAll<HTMLButtonElement>('[data-allergen]').forEach((button) => {
+        button.addEventListener('click', () => {
+          const key = button.dataset.allergen as AllergenKey
+          if (!this.avoid.delete(key)) this.avoid.add(key)
+          this.render()
+        })
+      })
+    }
+
+    private describe(dish: Dish): string {
+      const { allergens, ui } = this.data
+      // En alemán los sustantivos conservan la mayúscula.
+      const word = (key: AllergenKey) => this.current === 'de' ? allergens[key].de : allergens[key][this.current].toLowerCase()
+      const parts: string[] = []
+      if (dish.contains.length > 0) parts.push(`${ui.contains[this.current]}: ${dish.contains.map(word).join(', ')}`)
+      if (dish.traces?.some(key => this.avoid.has(key))) parts.push(`${ui.traces[this.current]}: ${dish.traces.map(word).join(', ')}`)
+      return parts.join('. ') || ui.none[this.current]
+    }
+
+    private render() {
+      const { allergens, carta, ui } = this.data
+      const screen = this.querySelector<HTMLElement>('.pantalla')!
+      screen.lang = this.current
+
+      this.querySelectorAll<HTMLButtonElement>('[data-lang]').forEach(button => button.setAttribute('aria-pressed', String(button.dataset.lang === this.current)))
+      this.querySelectorAll<HTMLButtonElement>('[data-allergen]').forEach((button) => {
+        const key = button.dataset.allergen as AllergenKey
+        button.textContent = allergens[key][this.current]
+        button.setAttribute('aria-pressed', String(this.avoid.has(key)))
+      })
+      this.querySelector('[data-ui="avoid"]')!.textContent = ui.avoid[this.current]
+
+      let suitable = 0
+      let total = 0
+
+      for (const section of carta) {
+        this.querySelector(`[data-section="${section.id}"]`)!.textContent = section.title[this.current]
+
+        for (const dish of section.dishes) {
+          const row = this.querySelector<HTMLElement>(`[data-dish="${dish.id}"]`)!
+          const conflict = [...dish.contains, ...(dish.traces ?? [])].some(key => this.avoid.has(key))
+          row.querySelector('[data-name]')!.textContent = dish.name[this.current]
+          row.querySelector('[data-note]')!.textContent = dish.note[this.current]
+          row.querySelector('[data-contains]')!.textContent = this.describe(dish)
+          row.classList.toggle('no', conflict)
+          total += 1
+          if (!conflict) suitable += 1
+        }
+      }
+
+      this.querySelector('[data-status]')!.textContent = this.avoid.size > 0 ? `${suitable} de ${total} platos sin los alérgenos elegidos` : ''
+    }
+  }
+
+  customElements.define('carta-viva', CartaViva)
+</script>
+
+<style>
+  .viva { display: block; position: relative; color: var(--tinta); }
+  .telefono { width: min(100%, 23.5rem); margin-inline: auto; padding: 0.6rem; border-radius: 2.4rem; background: var(--tinta); }
+  .pantalla { display: flex; flex-direction: column; overflow: hidden; background: var(--blanco); }
+  .telefono .pantalla { height: 36rem; border-radius: 1.9rem; }
+  .tapa { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; padding: 1.1rem 1.1rem 0.7rem; }
+  .local { font-family: var(--rotulo); font-weight: 800; font-size: 1.0625rem; line-height: 1.15; }
+  .idiomas { display: flex; }
+  .idiomas button { min-width: 2.35rem; min-height: 2.35rem; padding: 0; border: 0; border-radius: 0.4rem; background: none; font-size: 0.9375rem; font-weight: 700; color: var(--gris); cursor: pointer; }
+  .idiomas button[aria-pressed='true'] { background: var(--tinta); color: var(--blanco); }
+  .filtro { padding: 0 1.1rem 0.9rem; border-bottom: 1px solid var(--junta); }
+  .filtro p { font-size: 0.9375rem; color: var(--gris); }
+  .fichas { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
+  .fichas button { min-height: 2.25rem; padding: 0.15rem 0.7rem; border: 1.5px solid var(--junta); border-radius: 2rem; background: var(--blanco); font-size: 0.9688rem; line-height: 1.2; cursor: pointer; }
+  .fichas button:hover { border-color: var(--cobalto); }
+  .fichas button[aria-pressed='true'] { border-color: var(--tomate); background: var(--tomate); color: var(--blanco); font-weight: 500; }
+  .platos { flex: 1; overflow-y: auto; padding: 0.4rem 1.1rem 1.5rem; }
+  .platos h3 { margin-top: 1rem; font-size: 1.0625rem; color: var(--cobalto); }
+  .platos ul { margin: 0; padding: 0; list-style: none; }
+  .platos li { padding-block: 0.6rem; border-bottom: 1px solid var(--loza); transition: opacity 0.2s; }
+  .fila { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; line-height: 1.25; }
+  .precio { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
+  .apunte, .lleva { display: block; font-size: 1rem; line-height: 1.3; }
+  .lleva { color: var(--gris); font-size: 0.9375rem; }
+  .platos li.no .fila, .platos li.no .apunte { opacity: 0.42; }
+  .platos li.no .lleva { color: #b32a1e; font-weight: 700; }
+  .viva:not(.telefono) .fila { font-size: 1.1875rem; }
+</style>

@@ -1,0 +1,145 @@
+---
+import Base from '../layouts/Base.astro'
+import Alta from '../components/Alta.astro'
+import CartaViva from '../components/CartaViva.astro'
+import Cierre from '../components/Cierre.astro'
+import CodigoQr from '../components/CodigoQr.astro'
+import PrecioVivo from '../components/PrecioVivo.astro'
+import Preguntas from '../components/Preguntas.astro'
+import { formatEuro, site, siteUrl } from '../site.config'
+
+const faqs = [
+  { q: '¿De verdad es gratis?', a: `Sí. El plan Free no caduca y no pide tarjeta. Solo pagas si quieres el plan Pro, que cuesta ${formatEuro(site.prices.proMonthly)} al mes con IVA, o si compras créditos para que la IA te traduzca la carta o la saque de una foto.` },
+  { q: '¿Puedo quitar la carta de papel?', a: 'No te lo recomendamos. <a href="https://www.consumoresponde.es/art%C3%ADculos/practicas-ilegales-servicios-restauracion">Consumo Responde, de la Junta de Andalucía,</a> dice que el QR es un complemento y que los precios tienen que estar también en una carta, una lista, una pizarra o similar. En otras comunidades, pregunta en tu oficina de consumo. Ten siempre alguna carta a mano para quien no use el móvil.' },
+  { q: '¿El cliente tiene que descargar algo?', a: 'No. Apunta con la cámara al código y la carta se abre en el navegador.' },
+  { q: 'Si cambio un precio, ¿tengo que imprimir otro QR?', a: 'No. El código siempre lleva a tu carta, y la carta enseña lo último que hayas guardado.' },
+  { q: '¿Qué dirección tendrá mi carta?', a: `Una parecida a <b>tubar.${site.product.menuHost}</b>. La puedes poner también en tu ficha de Google o en Instagram.` },
+  { q: `¿Qué tiene que ver ${site.brand} con ${site.product.name}?`, a: `Son lo mismo. ${site.brand} es la web para España de ${site.product.name}, que es quien hace el servicio. Al crear la carta verás el nombre ${site.product.name} en la cuenta, en el panel y en las facturas.` },
+]
+
+const plain = (html: string) => html.replace(/<[^>]+>/g, '')
+
+const jsonLd = [
+  {
+    '@type': 'SoftwareApplication',
+    name: site.brand,
+    applicationCategory: 'BusinessApplication',
+    operatingSystem: 'Web',
+    url: `${siteUrl}/`,
+    description: 'Carta digital con código QR para bares y restaurantes.',
+    offers: [
+      { '@type': 'Offer', name: 'Free', price: '0', priceCurrency: 'EUR' },
+      { '@type': 'Offer', name: 'Pro', price: site.prices.proMonthly.toFixed(2), priceCurrency: 'EUR' },
+    ],
+    publisher: { '@id': 'https://myqrmenu.app/#organization' },
+  },
+  { '@type': 'FAQPage', mainEntity: faqs.map(item => ({ '@type': 'Question', name: item.q, acceptedAnswer: { '@type': 'Answer', text: plain(item.a) } })) },
+]
+---
+<Base
+  title={`Carta digital con QR gratis para restaurantes | ${site.brand}`}
+  description="Haz la carta digital de tu bar o restaurante y ponla en la mesa con un QR. Gratis, sin tarjeta y sin límite de platos. Con los 14 alérgenos y filtro para el cliente."
+  jsonLd={jsonLd}
+>
+  <section class="portada">
+    <div class="marco portada-dentro">
+      <div class="texto">
+        <h1>Carta digital con QR, gratis para tu restaurante</h1>
+        <p class="entrada">Escribe los platos, marca los alérgenos y pon el código en la mesa. Cuando suba el pulpo, cambias el precio una vez y listo.</p>
+        <div class="botones">
+          <Alta placement="portada" />
+          <a class="boton boton-liso" href="/ejemplo/">Ver un ejemplo</a>
+        </div>
+        <p class="letra">0 € al mes, sin tarjeta y sin límite de platos.</p>
+      </div>
+      <div class="muestra">
+        <CartaViva />
+        <p class="pista">Pruébala: cambia el idioma o marca un alérgeno.</p>
+      </div>
+    </div>
+  </section>
+  <div class="greca" aria-hidden="true"></div>
+
+  <section class="seccion loza">
+    <div class="marco dos dos-centro">
+      <div>
+        <h2>Cambias el precio aquí y ya está en todas las mesas</h2>
+        <p class="entrada">Sin llamar a la imprenta y sin tachar con boli. Si se acaba un plato, lo marcas como agotado y nadie lo pide.</p>
+      </div>
+      <PrecioVivo />
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="marco">
+      <h2>Lo que tienes sin pagar</h2>
+      <div class="dos">
+        <ul class="lista">
+          <li><strong>Platos sin límite</strong><span>Con categorías, fotos, descripción y varios precios: tapa, media y ración.</span></li>
+          <li><strong>Los 14 alérgenos</strong><span>Y las trazas. El cliente filtra la carta por lo que no puede comer. <a href="/carta-con-alergenos/">Cómo funciona</a></span></li>
+          <li><strong>QR para imprimir</strong><span>Uno para todo el local o uno por mesa, en PNG, SVG y PDF.</span></li>
+        </ul>
+        <ul class="lista">
+          <li><strong>Colores de tu local</strong><span>Decenas de combinaciones. Cambias de una a otra cuando quieras.</span></li>
+          <li><strong>Fotos de archivo</strong><span>Para salir del paso mientras haces las tuyas.</span></li>
+          <li><strong>Visitas</strong><span>Cuántas veces se abre la carta.</span></li>
+        </ul>
+      </div>
+      <p class="nota">¿Quieres que te pidan desde la mesa o recoger opiniones? Eso va en Pro, por {formatEuro(site.prices.proMonthly)} al mes con IVA. <a href="/precios/">Comparar Free y Pro</a></p>
+    </div>
+  </section>
+
+  <section class="seccion loza">
+    <div class="marco dos">
+      <div>
+        <h2>De la libreta a la mesa en cuatro pasos</h2>
+        <p class="entrada">Para una carta corta te basta con un rato tranquilo entre servicios.</p>
+        <div class="qr">
+          <CodigoQr path="/ejemplo/" label="Código QR que abre la carta de ejemplo" />
+          <p>Escanéalo con el móvil y verás la carta de ejemplo como la vería un cliente.</p>
+        </div>
+      </div>
+      <ol class="pasos">
+        <li><h3>Crea la cuenta</h3><p>Pones el nombre del local y tu correo.</p></li>
+        <li><h3>Mete los platos</h3><p>Los escribes tú o subes una foto o un PDF de la carta y la IA la pasa a limpio. Lo segundo gasta créditos de IA, que se compran aparte.</p></li>
+        <li><h3>Marca los alérgenos</h3><p>Plato a plato, con la ficha del proveedor delante. Esto no lo hace la IA por ti.</p></li>
+        <li><h3>Imprime el QR</h3><p>Descargas el PDF y lo pones en la mesa, en la barra o en la puerta.</p></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="marco dos dos-centro">
+      <div>
+        <h2>Para el turista que no sabe qué es el salmorejo</h2>
+        <p class="entrada">La carta puede estar en 19 idiomas. El cliente elige el suyo y los precios son los mismos en todos.</p>
+      </div>
+      <ul class="lista sin-margen">
+        <li><strong>Lo traduces tú</strong><span>Escribes cada plato en los idiomas que quieras.</span></li>
+        <li><strong>Lo traduce la IA</strong><span>Con créditos que compras en el panel. Dale un repaso: «ropa vieja» no son prendas usadas.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="loza"><Preguntas items={faqs} /></div>
+  <Cierre title="Empieza por los platos que más pides" text="Mete diez, mira cómo quedan en tu móvil y sigue si te gusta. No cuesta nada y no hay que cancelar nada." />
+</Base>
+
+<style>
+  .portada { background: var(--cobalto); color: var(--blanco); }
+  .portada-dentro { display: grid; gap: 2.5rem; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
+  .portada .entrada { color: #dfe7ff; font-size: clamp(1.25rem, 2.2vw, 1.4375rem); }
+  .letra { margin-top: 1rem; color: #dfe7ff; }
+  .pista { margin-top: 0.9rem; text-align: center; color: #dfe7ff; }
+  .qr { display: none; align-items: center; gap: 1.25rem; margin-top: 2.25rem; max-width: 28rem; }
+  .qr :global(svg) { flex: none; width: 8.5rem; border-radius: 0.5rem; }
+  .pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
+  .pasos li { position: relative; padding: 0 0 1.75rem 4rem; counter-increment: paso; }
+  .pasos li::before { content: counter(paso); position: absolute; left: 0; top: -0.2rem; width: 2.6rem; height: 2.6rem; border-radius: 0.5rem; background: var(--cobalto); color: var(--blanco); font-family: var(--rotulo); font-weight: 800; font-size: 1.25rem; display: grid; place-items: center; }
+  .pasos p { margin-top: 0.3rem; color: var(--gris); }
+  .sin-margen { margin-top: 0; }
+  @media (min-width: 48rem) { .qr { display: flex; } }
+  @media (min-width: 60rem) {
+    .portada-dentro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+  }
+</style>

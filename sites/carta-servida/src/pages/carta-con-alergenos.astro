@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro'
+import Alta from '../components/Alta.astro'
+import CartaViva from '../components/CartaViva.astro'
+import Cierre from '../components/Cierre.astro'
+import Preguntas from '../components/Preguntas.astro'
+import { site } from '../site.config'
+
+const list = ['Gluten', 'Crustáceos', 'Huevos', 'Pescado', 'Cacahuetes', 'Soja', 'Leche', 'Frutos de cáscara', 'Apio', 'Mostaza', 'Sésamo', 'Sulfitos', 'Altramuces', 'Moluscos']
+
+const faqs = [
+  { q: '¿Es obligatorio informar de los alérgenos?', a: 'Sí. El <a href="https://www.boe.es/buscar/act.php?id=BOE-A-2015-2293">Real Decreto 126/2015</a> obliga a informar también en los alimentos que se sirven sin envasar, como los de un bar o un restaurante.' },
+  { q: '¿Basta con decirlo de palabra?', a: 'La norma lo permite en algunos casos, pero con condiciones. Según la <a href="https://www.aesan.gob.es/AECOSAN/web/noticias_y_actualizaciones/novedades_legislativas/2015/real_decreto_informacion_alimentaria.htm">AESAN</a>, hay que cumplir requisitos adicionales, entre ellos tener la información por escrito o en formato electrónico a disposición del cliente.' },
+  { q: '¿La IA rellena los alérgenos?', a: 'No. Si pasas la carta con IA desde una foto, los platos llegan sin alérgenos. Los marcas tú, porque eres quien sabe qué lleva cada uno.' },
+  { q: '¿Qué ve el cliente si no he marcado nada?', a: 'Que los alérgenos no están indicados y que pregunte al personal. La carta nunca da por hecho que un plato no lleva nada.' },
+  { q: '¿Está incluido en el plan gratis?', a: 'Sí, con el filtro para el cliente.' },
+]
+---
+<Base
+  title={`Carta digital con alérgenos y filtro para el cliente | ${site.brand}`}
+  description="Marca los 14 alérgenos y las trazas de cada plato. El cliente elige lo que no puede comer y la carta le señala los platos que debe evitar. Incluido en el plan gratis."
+>
+  <section class="cabecera-pagina">
+    <div class="marco">
+      <h1>Una carta que avisa a quien tiene alergia</h1>
+      <p class="entrada">Marcas los alérgenos una vez. El cliente elige lo que no puede comer y ve al momento qué platos tiene que evitar.</p>
+      <div class="botones"><Alta placement="cabecera-alergenos" /></div>
+    </div>
+  </section>
+
+  <section class="seccion loza">
+    <div class="marco dos dos-centro">
+      <div>
+        <h2>Marca «gluten» y mira qué pasa</h2>
+        <p class="entrada">Los platos no desaparecen. Se ven más tenues y dicen por qué, así el resto de la mesa sigue viendo la carta entera.</p>
+        <p class="nota">Es una ayuda, no un certificado. Con una alergia grave, el cliente debe avisar siempre al personal, y la carta también se lo dice.</p>
+      </div>
+      <CartaViva />
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="marco dos">
+      <div>
+        <h2>Lo que marcas en cada plato</h2>
+        <ul class="lista">
+          <li><strong>Lleva, puede llevar trazas o no lleva</strong><span>Para cada alérgeno, por separado.</span></li>
+          <li><strong>Dieta</strong><span>Vegetariano, vegano, sin gluten, picante, con alcohol o con cerdo.</span></li>
+          <li><strong>Ingredientes</strong><span>Si los escribes, el cliente los ve al abrir el plato.</span></li>
+        </ul>
+        <p class="nota">Si un plato lleva gluten, no te deja marcarlo como «sin gluten». Un despiste menos.</p>
+      </div>
+      <div>
+        <h2>Los 14 de la lista</h2>
+        <ul class="catorce">{list.map(item => <li>{item}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <div class="loza"><Preguntas items={faqs} title="Alérgenos: dudas habituales" /></div>
+  <Cierre title="Deja los alérgenos puestos esta semana" text="Ten a mano las fichas de los proveedores y ve plato a plato. Cuando cambies una receta, lo corriges en el panel." />
+</Base>
+
+<style>
+  .catorce { columns: 2; gap: 2rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
+  .catorce li { break-inside: avoid; padding-block: 0.6rem; border-bottom: 1px solid var(--junta); font-weight: 500; }
+</style>

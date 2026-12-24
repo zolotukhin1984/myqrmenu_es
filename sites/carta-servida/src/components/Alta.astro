@@ -1,0 +1,7 @@
+---
+import { registerUrl } from '../lib/register'
+interface Props { placement: string; intent?: 'pro'; class?: string }
+const { placement, intent, class: className = 'boton' } = Astro.props
+const href = registerUrl({ path: Astro.url.pathname, placement, intent })
+---
+<a class={className} href={href} data-alta><slot>Crear mi carta gratis</slot></a>

@@ -1,0 +1,67 @@
+---
+import Base from '../layouts/Base.astro'
+import Alta from '../components/Alta.astro'
+import Cierre from '../components/Cierre.astro'
+import Preguntas from '../components/Preguntas.astro'
+import { formatEuro, site } from '../site.config'
+
+const faqs = [
+  { q: '¿Cuánto dura lo gratis?', a: 'No tiene fecha de fin. No es una prueba de 14 días que luego se cobra.' },
+  { q: '¿Me vais a pedir la tarjeta?', a: 'Para Free, no. Solo hace falta si contratas Pro o compras créditos de IA.' },
+  { q: '¿Cuántos platos puedo poner?', a: 'Los que quieras. Tampoco hay límite de categorías.' },
+  { q: '¿Y si pruebo Pro y no me convence?', a: 'Vuelves a Free y la carta sigue en pie, con sus platos y su QR.' },
+  { q: '¿Cómo ganáis dinero, entonces?', a: `Con los restaurantes que quieren pedidos desde la mesa y pagan Pro, y con los créditos de IA. La carta gratis es nuestra forma de que nos conozcas.` },
+]
+---
+<Base
+  title={`Carta digital gratis para restaurantes, sin tarjeta | ${site.brand}`}
+  description="Qué incluye la carta digital gratis: platos sin límite, 14 alérgenos, QR por mesa y fotos. Sin tarjeta y sin fecha de fin. Y qué se paga aparte."
+>
+  <section class="cabecera-pagina">
+    <div class="marco">
+      <h1>Carta digital gratis, y lo que no lo es</h1>
+      <p class="entrada">Te contamos las dos cosas antes de que crees la cuenta. Así no te llevas sorpresas.</p>
+      <div class="botones"><Alta placement="cabecera-gratis" /></div>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="marco dos">
+      <div>
+        <h2>Gratis siempre</h2>
+        <ul class="lista">
+          <li><strong>Toda tu carta</strong><span>Platos y categorías sin límite, con foto, descripción y precios por tapa, media o ración.</span></li>
+          <li><strong>Alérgenos, trazas y dieta</strong><span>Los 14 de la lista, más vegetariano, vegano, sin gluten y picante.</span></li>
+          <li><strong>Códigos QR</strong><span>Para el local o por mesa. Descargas PNG, SVG o un PDF para imprimir.</span></li>
+          <li><strong>Varios idiomas</strong><span>Si escribes tú las traducciones, no pagas nada.</span></li>
+          <li><strong>Diseño y fotos de archivo</strong><span>Eliges los colores y tiras de la fototeca mientras no tengas las tuyas.</span></li>
+          <li><strong>Agotados</strong><span>Marcas un plato y el cliente lo ve como no disponible.</span></li>
+        </ul>
+      </div>
+      <div>
+        <h2>Esto se paga</h2>
+        <ul class="lista">
+          <li><strong>Pedidos desde la mesa</strong><span>Van en Pro. <a href="/pedidos-en-mesa/">Cómo funcionan</a></span></li>
+          <li><strong>Opiniones de clientes</strong><span>Van en Pro: un aviso en la carta que lleva a tu ficha de Google, a tu Instagram o a un mensaje privado.</span></li>
+          <li><strong>Estadísticas completas</strong><span>Van en Pro: platos más vistos, búsquedas y datos por mesa.</span></li>
+          <li><strong>Traducir con IA</strong><span>Se paga con créditos, tengas Free o Pro.</span></li>
+          <li><strong>Pasar a limpio una foto o un PDF</strong><span>También con créditos. Antes de empezar ves cuántos gasta.</span></li>
+        </ul>
+        <p class="nota">Pro cuesta {formatEuro(site.prices.proMonthly)} al mes o {formatEuro(site.prices.proYearly)} al año por restaurante, con IVA. <a href="/precios/">Ver precios</a></p>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion loza">
+    <div class="marco dos dos-centro">
+      <h2>¿Y un PDF con un QR? También es gratis</h2>
+      <div>
+        <p>Si tu carta cambia dos veces al año y tienes pocos platos, un PDF puede servirte. Los problemas llegan después: el cliente tiene que ampliar la letra con los dedos, no puede filtrar por alérgenos y, para subir un precio, tienes que rehacer el archivo.</p>
+        <p style="margin-top: 1rem">Una carta digital se lee como cualquier página del móvil y se cambia en el momento.</p>
+      </div>
+    </div>
+  </section>
+
+  <Preguntas items={faqs} />
+  <Cierre title="Crea la carta y decide con ella delante" text="Free no caduca. Si algún día quieres Pro, lo activas desde el panel." />
+</Base>
