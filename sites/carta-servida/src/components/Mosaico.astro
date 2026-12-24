@@ -1,29 +1,19 @@
 ---
-/** Zócalo: azulejos y platos alternados como en un damero, en 8 o en 4 columnas. */
+/** Franja de platos, como azulejos lisos con su junta. Sin dibujo: al lado de las fotos marea. */
 import type { FotoName } from '../data/fotos'
 import Foto from './Foto.astro'
 
 const platos: [FotoName, string][] = [
-  ['plato-croquetas', 'Croquetas con jamón'], ['plato-padron', 'Pimientos de Padrón'], ['plato-tortilla', 'Tortilla de patata'], ['plato-gambas', 'Gambas a la sartén'],
-  ['plato-pulpo', 'Pulpo a la brasa'], ['plato-gildas', 'Gildas en la barra'], ['plato-bravas', 'Patatas bravas con alioli'], ['plato-tarta', 'Tarta de queso'],
+  ['plato-croquetas', 'Croquetas con jamón'], ['plato-pulpo', 'Pulpo a la brasa'], ['plato-tortilla', 'Tortilla de patata'], ['plato-padron', 'Pimientos de Padrón'],
+  ['plato-bravas', 'Patatas bravas con alioli'], ['plato-gambas', 'Gambas a la sartén'], ['plato-gildas', 'Gildas en la barra'], ['plato-tarta', 'Tarta de queso'],
 ]
-const cells = Array.from({ length: 16 }, (_, index) => {
-  const row = Math.floor(index / 8)
-  return (index + row) % 2 === 0 ? platos[Math.floor(index / 2)] : null
-})
 ---
 <div class="mosaico">
-  {cells.map(cell => cell ? <Foto name={cell[0]} alt={cell[1]} sizes="(min-width: 48rem) 12.5vw, 25vw" widths={[200, 320, 480]} /> : <span aria-hidden="true" />)}
+  {platos.map(([name, alt]) => <Foto name={name} alt={alt} sizes="(min-width: 48rem) 12.5vw, 25vw" widths={[200, 320, 480]} />)}
 </div>
 
 <style>
-  .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); background: var(--blanco); }
-  .mosaico > :global(*) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
-  .mosaico > span { background: var(--azulejo) 0 0 / 50% 50%; }
-  @media (max-width: 47.99rem) {
-    .mosaico > :global(:nth-child(n + 5)) { order: 2; }
-    .mosaico > :global(:nth-child(n + 9)) { order: 1; }
-    .mosaico > :global(:nth-child(n + 13)) { order: 3; }
-  }
+  .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding-block: 5px; background: var(--blanco); }
+  .mosaico > :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
   @media (min-width: 48rem) { .mosaico { grid-template-columns: repeat(8, 1fr); } }
 </style>
