@@ -1,13 +1,17 @@
 ---
 import Base from '../layouts/Base.astro'
+import Foto from '../components/Foto.astro'
 import { site } from '../site.config'
 ---
 <Base title={`Página no encontrada | ${site.brand}`} description="Esta página no existe." noindex>
   <section class="seccion">
-    <div class="marco prosa">
+    <div class="marco dos dos-centro">
+      <div>
       <h1>Esa página no está en la carta</h1>
-      <p class="entrada">Puede que haya cambiado de dirección.</p>
+      <p class="entrada">Puede que haya cambiado de dirección. Queda postre.</p>
       <div class="botones"><a class="boton boton-azul" href="/">Ir al inicio</a></div>
+      </div>
+      <div class="foto"><Foto name="plato-tarta" alt="Porción de tarta de queso" /></div>
     </div>
   </section>
 </Base>

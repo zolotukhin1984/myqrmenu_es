@@ -1,0 +1,11 @@
+---
+import type { FotoName } from '../data/fotos'
+import Partido from './Partido.astro'
+interface Props { title: string; text: string; foto: FotoName; alt: string; position?: string }
+const { title, text, foto, alt, position } = Astro.props
+---
+<Partido foto={foto} alt={alt} position={position} eager>
+  <h1>{title}</h1>
+  <p class="entrada">{text}</p>
+  <slot />
+</Partido>

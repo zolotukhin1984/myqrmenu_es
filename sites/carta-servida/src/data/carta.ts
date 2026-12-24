@@ -27,6 +27,8 @@ export const filterKeys: AllergenKey[] = ['gluten', 'milk', 'eggs', 'fish', 'cru
 
 export interface Dish {
   id: string
+  /** Archivo src/assets/fotos/plato-{foto}.jpg. El plato tiene que ser el de la foto. */
+  foto: 'tortilla' | 'croquetas' | 'ensaladilla' | 'padron' | 'bravas' | 'gambas' | 'pulpo' | 'tarta'
   name: Text
   note: Text
   price: number
@@ -54,6 +56,7 @@ export const carta: Section[] = [
     dishes: [
       {
         id: 'tortilla',
+        foto: 'tortilla',
         name: { es: 'Tortilla de patata', en: 'Spanish omelette', de: 'Kartoffeltortilla', fr: 'Tortilla de pommes de terre' },
         note: { es: 'Con cebolla y poco cuajada', en: 'With onion, soft in the middle', de: 'Mit Zwiebeln, innen weich', fr: 'Aux oignons, cœur coulant' },
         price: 4.5,
@@ -61,25 +64,37 @@ export const carta: Section[] = [
       },
       {
         id: 'croquetas',
+        foto: 'croquetas',
         name: { es: 'Croquetas de jamón', en: 'Ham croquettes', de: 'Schinkenkroketten', fr: 'Croquettes au jambon' },
-        note: { es: 'Seis unidades', en: 'Six pieces', de: 'Sechs Stück', fr: 'Six pièces' },
+        note: { es: 'Con queso rallado por encima', en: 'Topped with grated cheese', de: 'Mit geriebenem Käse', fr: 'Avec du fromage râpé' },
         price: 8.9,
         contains: ['gluten', 'milk', 'eggs'],
       },
       {
         id: 'ensaladilla',
-        name: { es: 'Ensaladilla rusa', en: 'Potato and tuna salad', de: 'Kartoffelsalat mit Thunfisch', fr: 'Salade russe au thon' },
-        note: { es: 'Con bonito y mayonesa', en: 'With tuna and mayonnaise', de: 'Mit Thunfisch und Mayonnaise', fr: 'Au thon et à la mayonnaise' },
+        foto: 'ensaladilla',
+        name: { es: 'Ensaladilla con anchoa', en: 'Potato salad with anchovy', de: 'Kartoffelsalat mit Sardelle', fr: 'Salade russe à l’anchois' },
+        note: { es: 'Sobre pan crujiente', en: 'On crisp bread', de: 'Auf knusprigem Brot', fr: 'Sur pain croustillant' },
         price: 7.5,
-        contains: ['eggs', 'fish'],
+        contains: ['gluten', 'eggs', 'fish'],
         traces: ['mustard'],
       },
       {
         id: 'padron',
+        foto: 'padron',
         name: { es: 'Pimientos de Padrón', en: 'Padrón peppers', de: 'Padrón-Paprika', fr: 'Piments de Padrón' },
-        note: { es: 'Unos pican y otros no', en: 'Some are hot, some aren’t', de: 'Manche scharf, manche nicht', fr: 'Certains piquent, d’autres non' },
+        note: { es: 'Con patatas fritas. Unos pican y otros no', en: 'With chips. Some are hot, some aren’t', de: 'Mit Pommes. Manche scharf, manche nicht', fr: 'Avec des frites. Certains piquent' },
         price: 6.8,
         contains: [],
+      },
+      {
+        id: 'bravas',
+        foto: 'bravas',
+        name: { es: 'Patatas bravas', en: 'Patatas bravas', de: 'Patatas bravas', fr: 'Patatas bravas' },
+        note: { es: 'Con alioli y pimentón', en: 'With garlic mayonnaise and paprika', de: 'Mit Knoblauchmayonnaise und Paprika', fr: 'À l’aïoli et au paprika' },
+        price: 5.8,
+        contains: ['eggs'],
+        traces: ['mustard'],
       },
     ],
   },
@@ -89,15 +104,17 @@ export const carta: Section[] = [
     dishes: [
       {
         id: 'gambas',
-        name: { es: 'Gambas al ajillo', en: 'Garlic prawns', de: 'Knoblauchgarnelen', fr: 'Crevettes à l’ail' },
-        note: { es: 'En cazuela de barro', en: 'In a clay dish', de: 'Im Tontopf', fr: 'En cassolette' },
+        foto: 'gambas',
+        name: { es: 'Gambas a la sartén', en: 'Pan-fried prawns', de: 'Garnelen aus der Pfanne', fr: 'Crevettes à la poêle' },
+        note: { es: 'Con ajo, tomate y brócoli', en: 'With garlic, tomato and broccoli', de: 'Mit Knoblauch, Tomate und Brokkoli', fr: 'Ail, tomate et brocoli' },
         price: 12.5,
         contains: ['crustaceans', 'sulphites'],
       },
       {
         id: 'pulpo',
-        name: { es: 'Pulpo a la gallega', en: 'Galician octopus', de: 'Galicischer Oktopus', fr: 'Poulpe à la galicienne' },
-        note: { es: 'Con cachelos y pimentón', en: 'With potatoes and paprika', de: 'Mit Kartoffeln und Paprika', fr: 'Pommes de terre et paprika' },
+        foto: 'pulpo',
+        name: { es: 'Pulpo a la brasa', en: 'Grilled octopus', de: 'Gegrillter Oktopus', fr: 'Poulpe grillé' },
+        note: { es: 'Con patata, guisantes y limón asado', en: 'With potato, peas and grilled lemon', de: 'Mit Kartoffeln, Erbsen und Zitrone', fr: 'Pommes de terre, petits pois et citron' },
         price: 17.9,
         contains: ['molluscs'],
       },
@@ -109,6 +126,7 @@ export const carta: Section[] = [
     dishes: [
       {
         id: 'tarta',
+        foto: 'tarta',
         name: { es: 'Tarta de queso', en: 'Cheesecake', de: 'Käsekuchen', fr: 'Gâteau au fromage' },
         note: { es: 'Hecha en casa', en: 'Homemade', de: 'Hausgemacht', fr: 'Fait maison' },
         price: 5.9,

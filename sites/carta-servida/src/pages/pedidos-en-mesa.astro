@@ -1,7 +1,9 @@
 ---
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/Cabecera.astro'
 import Alta from '../components/Alta.astro'
 import Cierre from '../components/Cierre.astro'
+import Foto from '../components/Foto.astro'
 import Preguntas from '../components/Preguntas.astro'
 import { formatEuro, site } from '../site.config'
 
@@ -16,13 +18,14 @@ const faqs = [
   title={`Pedidos desde la mesa con QR para restaurantes | ${site.brand}`}
   description={`El cliente pide desde la carta QR y te llega con el número de mesa al panel, al correo o a Telegram. Plan Pro por ${formatEuro(site.prices.proMonthly)} al mes con IVA. Sin cobro online.`}
 >
-  <section class="cabecera-pagina">
-    <div class="marco">
-      <h1>Pedidos desde la mesa, y tú decides cuáles entran</h1>
-      <p class="entrada">El cliente elige en la carta, añade un comentario y envía el pedido. A ti te llega con el número de mesa.</p>
-      <div class="botones"><Alta placement="cabecera-pedidos" intent="pro">Crear cuenta para Pro</Alta><a class="boton boton-liso" href="/precios/">Ver precio</a></div>
-    </div>
-  </section>
+  <Cabecera
+    title="Pedidos desde la mesa, y tú decides cuáles entran"
+    text="El cliente elige en la carta, añade un comentario y envía el pedido. A ti te llega con el número de mesa."
+    foto="terraza-camarero"
+    alt="Camarero atendiendo una mesa en una terraza de Valencia" position="50% 75%"
+  >
+    <div class="botones"><Alta placement="cabecera-pedidos" intent="pro">Crear cuenta para Pro</Alta><a class="boton boton-liso" href="/precios/">Ver precio</a></div>
+  </Cabecera>
 
   <section class="seccion">
     <div class="marco dos">
@@ -38,9 +41,9 @@ const faqs = [
       <figure class="comanda" aria-label="Ejemplo de pedido">
         <p class="mesa">Mesa 7</p>
         <dl>
-          <div><dt>2 × Croquetas de jamón</dt><dd>17,80 €</dd></div>
-          <div><dt>1 × Pulpo a la gallega</dt><dd>17,90 €</dd></div>
-          <div><dt>1 × Tortilla de patata</dt><dd>4,50 €</dd></div>
+          <div><dt class="linea"><Foto name="plato-croquetas" alt="" sizes="3.25rem" widths={[52, 104, 156]} />2 × Croquetas de jamón</dt><dd>17,80 €</dd></div>
+          <div><dt class="linea"><Foto name="plato-pulpo" alt="" sizes="3.25rem" widths={[52, 104, 156]} />1 × Pulpo a la brasa</dt><dd>17,90 €</dd></div>
+          <div><dt class="linea"><Foto name="plato-tortilla" alt="" sizes="3.25rem" widths={[52, 104, 156]} />1 × Tortilla de patata</dt><dd>4,50 €</dd></div>
         </dl>
         <p class="comentario">«La tortilla, sin prisa, para el final.»</p>
         <p class="total"><span>Total</span><span>40,20 €</span></p>
@@ -51,7 +54,13 @@ const faqs = [
 
   <section class="seccion loza">
     <div class="marco">
-      <h2>Cuándo ayuda y cuándo no</h2>
+      <div class="dos dos-centro">
+        <div>
+          <h2>Cuándo ayuda y cuándo no</h2>
+          <p class="entrada">El móvil ya está encima de la mesa. Otra cosa es que convenga pedir con él.</p>
+        </div>
+        <Foto name="bravas-mesa" alt="Patatas bravas, un servilletero y un móvil en la mesa de una terraza" class="bravas" />
+      </div>
       <div class="dos casos">
         <div><h3>Ayuda</h3><ul class="lista">
           <li><strong>Terraza con poca gente en sala</strong><span>La segunda ronda entra sin que nadie tenga que levantar la mano.</span></li>
@@ -72,9 +81,13 @@ const faqs = [
 </Base>
 
 <style>
-  .casos { margin-top: 2rem; }
+  .casos { margin-top: 3rem; }
+  .seccion :global(.bravas) { width: 100%; height: auto; aspect-ratio: 16 / 9; border-radius: 0.5rem; object-fit: cover; }
+  .linea { display: grid; grid-template-columns: 3.25rem 1fr; align-items: center; gap: 0.85rem; }
+  .linea :global(img) { width: 3.25rem; height: 3.25rem; border-radius: 0.35rem; object-fit: cover; }
+  dl div { align-items: center; }
   .casos .lista { margin-top: 0.75rem; }
-  .comanda { margin: 0; padding: 1.75rem 1.6rem 1.4rem; border-top: 10px solid var(--yema); background: var(--loza); }
+  .comanda { margin: 0; padding: 1.75rem 1.6rem 1.4rem; border-top: 10px solid var(--almagre); background: var(--loza); }
   .mesa { font-family: var(--rotulo); font-weight: 800; font-stretch: 112%; font-size: 2.25rem; line-height: 1; letter-spacing: -0.02em; }
   dl { margin: 1.25rem 0 0; }
   dl div { display: flex; justify-content: space-between; gap: 1rem; padding-block: 0.6rem; border-top: 1px solid var(--junta); }

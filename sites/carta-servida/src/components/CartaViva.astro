@@ -5,6 +5,7 @@
  */
 import { allergens, carta, filterKeys, langs, ui } from '../data/carta'
 import { formatEuro } from '../site.config'
+import Foto from './Foto.astro'
 
 interface Props { frame?: boolean }
 const { frame = true } = Astro.props
@@ -36,6 +37,7 @@ const data = JSON.stringify({ allergens, carta, ui }).replaceAll('<', '\\u003c')
           <ul>
             {section.dishes.map(dish => (
               <li data-dish={dish.id}>
+                <Foto name={`plato-${dish.foto}`} alt="" sizes="4.5rem" widths={[72, 144, 216]} class="miniatura" />
                 <span class="fila"><span class="plato" data-name>{dish.name.es}</span><span class="precio">{formatEuro(dish.price)}</span></span>
                 <span class="apunte" data-note>{dish.note.es}</span>
                 <span class="lleva" data-contains>{dish.contains.length > 0 ? `${ui.contains.es}: ${dish.contains.map(key => allergens[key].es.toLowerCase()).join(', ')}` : ui.none.es}</span>
@@ -147,9 +149,14 @@ const data = JSON.stringify({ allergens, carta, ui }).replaceAll('<', '\\u003c')
   .fichas button:hover { border-color: var(--cobalto); }
   .fichas button[aria-pressed='true'] { border-color: var(--tomate); background: var(--tomate); color: var(--blanco); font-weight: 500; }
   .platos { flex: 1; overflow-y: auto; padding: 0.4rem 1.1rem 1.5rem; }
-  .platos h3 { margin-top: 1rem; font-size: 1.0625rem; color: var(--cobalto); }
+  .platos h3 { margin-top: 1rem; font-size: 1.0625rem; color: var(--almagre); }
   .platos ul { margin: 0; padding: 0; list-style: none; }
-  .platos li { padding-block: 0.6rem; border-bottom: 1px solid var(--loza); transition: opacity 0.2s; }
+  .telefono .platos { scrollbar-width: none; }
+  .telefono .platos::-webkit-scrollbar { display: none; }
+  .platos li { display: grid; grid-template-columns: 4.5rem 1fr; column-gap: 0.85rem; align-content: center; padding-block: 0.7rem; border-bottom: 1px solid var(--loza); }
+  .platos li > span { grid-column: 2; }
+  .platos :global(.miniatura) { grid-row: 1 / span 4; width: 4.5rem; height: 4.5rem; border-radius: 0.4rem; object-fit: cover; }
+  .platos li.no :global(.miniatura) { filter: grayscale(1); opacity: 0.4; }
   .fila { display: flex; justify-content: space-between; gap: 1rem; font-weight: 700; line-height: 1.25; }
   .precio { white-space: nowrap; font-variant-numeric: lining-nums tabular-nums; }
   .apunte, .lleva { display: block; font-size: 1rem; line-height: 1.3; }

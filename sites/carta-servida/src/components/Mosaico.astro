@@ -1,0 +1,19 @@
+---
+/** Franja de platos, como azulejos lisos con su junta. Sin dibujo: al lado de las fotos marea. */
+import type { FotoName } from '../data/fotos'
+import Foto from './Foto.astro'
+
+const platos: [FotoName, string][] = [
+  ['plato-croquetas', 'Croquetas con jamón'], ['plato-pulpo', 'Pulpo a la brasa'], ['plato-tortilla', 'Tortilla de patata'], ['plato-padron', 'Pimientos de Padrón'],
+  ['plato-bravas', 'Patatas bravas con alioli'], ['plato-gambas', 'Gambas a la sartén'], ['plato-gildas', 'Gildas en la barra'], ['plato-tarta', 'Tarta de queso'],
+]
+---
+<div class="mosaico">
+  {platos.map(([name, alt]) => <Foto name={name} alt={alt} sizes="(min-width: 48rem) 12.5vw, 25vw" widths={[200, 320, 480]} />)}
+</div>
+
+<style>
+  .mosaico { display: grid; grid-template-columns: repeat(4, 1fr); gap: 5px; padding-block: 5px; background: var(--blanco); }
+  .mosaico > :global(img) { width: 100%; height: auto; aspect-ratio: 1; object-fit: cover; }
+  @media (min-width: 48rem) { .mosaico { grid-template-columns: repeat(8, 1fr); } }
+</style>

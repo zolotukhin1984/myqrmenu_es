@@ -1,0 +1,12 @@
+---
+/** Foto local en WebP y en varios tamaños. La procedencia está en src/data/fotos.ts. */
+import type { ImageMetadata } from 'astro'
+import { Image } from 'astro:assets'
+import type { FotoName } from '../data/fotos'
+
+interface Props { name: FotoName; alt: string; sizes?: string; widths?: number[]; eager?: boolean; class?: string }
+const { name, alt, sizes = '(min-width: 56rem) 34rem, 100vw', widths = [400, 700, 1000, 1300], eager = false, class: className } = Astro.props
+const files = import.meta.glob<{ default: ImageMetadata }>('../assets/fotos/*.jpg', { eager: true })
+const src = files[`../assets/fotos/${name}.jpg`].default
+---
+<Image src={src} alt={alt} sizes={sizes} widths={[...new Set(widths.map(width => Math.min(width, src.width)))]} quality={74} loading={eager ? 'eager' : 'lazy'} fetchpriority={eager ? 'high' : undefined} class={className} />

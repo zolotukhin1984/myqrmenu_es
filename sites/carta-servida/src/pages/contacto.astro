@@ -1,17 +1,18 @@
 ---
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/Cabecera.astro'
 import { site } from '../site.config'
 ---
 <Base
   title={`Contacto | ${site.brand}`}
   description="Escríbenos por correo o WhatsApp si tienes dudas con los planes, las facturas o la carta de tu restaurante."
 >
-  <section class="cabecera-pagina">
-    <div class="marco">
-      <h1>Escríbenos</h1>
-      <p class="entrada">Cuéntanos qué local tienes y qué necesitas. Contestamos en español.</p>
-    </div>
-  </section>
+  <Cabecera
+    title="Escríbenos"
+    text="Cuéntanos qué local tienes y qué necesitas. Contestamos en español."
+    foto="gildas-cerca"
+    alt="Plato de gildas sobre la vitrina de una barra"
+  />
   <section class="seccion">
     <div class="marco dos">
       <ul class="lista" style="margin-top: 0">

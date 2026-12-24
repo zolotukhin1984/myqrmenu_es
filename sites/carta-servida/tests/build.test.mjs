@@ -5,6 +5,7 @@ import { join } from 'node:path'
 import test from 'node:test'
 import { site, siteUrl } from '../src/site.config.ts'
 import { allergens, carta, langs } from '../src/data/carta.ts'
+import { fotos } from '../src/data/fotos.ts'
 import { pages } from '../src/data/pages.ts'
 
 const root = new URL('..', import.meta.url).pathname
@@ -68,6 +69,19 @@ test('la carta de ejemplo está completa en todos los idiomas', () => {
   for (const dish of carta.flatMap(section => section.dishes)) {
     for (const { code } of langs) assert.ok(dish.name[code] && dish.note[code], `${dish.id}: ${code}`)
     for (const key of [...dish.contains, ...(dish.traces ?? [])]) assert.ok(allergens[key], `${dish.id}: ${key}`)
+  }
+})
+
+test('cada foto tiene su procedencia y cada plato su foto', () => {
+  const files = readdirSync(join(root, 'src/assets/fotos')).map(name => name.replace(/\.jpg$/, '')).sort()
+  assert.deepEqual(files, Object.keys(fotos).sort())
+  for (const dish of carta.flatMap(section => section.dishes)) assert.ok(fotos[`plato-${dish.foto}`], dish.id)
+  for (const page of html) {
+    for (const [tag] of one(page.text, /<img [^>]*>/g)) {
+      assert.match(tag, /\ssrc="\//, `${page.path}: foto de fuera`)
+      assert.match(tag, /\salt(=|\s)/, `${page.path}: foto sin alt`)
+      assert.match(tag, /\swidth="\d+"/, `${page.path}: foto sin medidas`)
+    }
   }
 })
 

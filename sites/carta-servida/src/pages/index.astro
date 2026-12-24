@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro'
 import Alta from '../components/Alta.astro'
 import CartaViva from '../components/CartaViva.astro'
 import Cierre from '../components/Cierre.astro'
+import Foto from '../components/Foto.astro'
+import Mosaico from '../components/Mosaico.astro'
 import CodigoQr from '../components/CodigoQr.astro'
 import PrecioVivo from '../components/PrecioVivo.astro'
 import Preguntas from '../components/Preguntas.astro'
@@ -42,7 +44,6 @@ const jsonLd = [
   jsonLd={jsonLd}
 >
   <section class="portada">
-    <div class="marco portada-dentro">
       <div class="texto">
         <h1>Carta digital con QR, gratis para tu restaurante</h1>
         <p class="entrada">Escribe los platos, marca los alérgenos y pon el código en la mesa. Cuando suba el pulpo, cambias el precio una vez y listo.</p>
@@ -53,12 +54,14 @@ const jsonLd = [
         <p class="letra">0 € al mes, sin tarjeta y sin límite de platos.</p>
       </div>
       <div class="muestra">
-        <CartaViva />
-        <p class="pista">Pruébala: cambia el idioma o marca un alérgeno.</p>
+        <Foto name="barra-gildas" alt="Barra de un bar con una copa de vino blanco, pinchos y un plato de gildas" sizes="(min-width: 60rem) 54vw, 100vw" eager class="fondo" />
+        <div class="mesa">
+          <CartaViva />
+          <p class="pista">Pruébala: cambia el idioma o marca un alérgeno.</p>
+        </div>
       </div>
-    </div>
   </section>
-  <div class="greca" aria-hidden="true"></div>
+  <Mosaico />
 
   <section class="seccion loza">
     <div class="marco dos dos-centro">
@@ -72,18 +75,22 @@ const jsonLd = [
 
   <section class="seccion">
     <div class="marco">
-      <h2>Lo que tienes sin pagar</h2>
       <div class="dos">
+        <div>
+        <h2>Lo que tienes sin pagar</h2>
         <ul class="lista">
           <li><strong>Platos sin límite</strong><span>Con categorías, fotos, descripción y varios precios: tapa, media y ración.</span></li>
           <li><strong>Los 14 alérgenos</strong><span>Y las trazas. El cliente filtra la carta por lo que no puede comer. <a href="/carta-con-alergenos/">Cómo funciona</a></span></li>
           <li><strong>QR para imprimir</strong><span>Uno para todo el local o uno por mesa, en PNG, SVG y PDF.</span></li>
-        </ul>
-        <ul class="lista">
           <li><strong>Colores de tu local</strong><span>Decenas de combinaciones. Cambias de una a otra cuando quieras.</span></li>
           <li><strong>Fotos de archivo</strong><span>Para salir del paso mientras haces las tuyas.</span></li>
           <li><strong>Visitas</strong><span>Cuántas veces se abre la carta.</span></li>
         </ul>
+        </div>
+        <figure class="foto alta">
+          <Foto name="terraza-valencia" alt="Terraza de un bar de tapas con mesas de manteles de cuadros en una calle de Valencia" />
+          <figcaption>Valencia. Con el QR en la mesa, la pizarra queda para lo del día.</figcaption>
+        </figure>
       </div>
       <p class="nota">¿Quieres que te pidan desde la mesa o recoger opiniones? Eso va en Pro, por {formatEuro(site.prices.proMonthly)} al mes con IVA. <a href="/precios/">Comparar Free y Pro</a></p>
     </div>
@@ -94,52 +101,72 @@ const jsonLd = [
       <div>
         <h2>De la libreta a la mesa en cuatro pasos</h2>
         <p class="entrada">Para una carta corta te basta con un rato tranquilo entre servicios.</p>
-        <div class="qr">
-          <CodigoQr path="/ejemplo/" label="Código QR que abre la carta de ejemplo" />
-          <p>Escanéalo con el móvil y verás la carta de ejemplo como la vería un cliente.</p>
-        </div>
+        <figure class="foto pizarra">
+          <Foto name="pizarra-jamones" alt="Bar de San Sebastián con los pinchos escritos en pizarras y jamones colgados" />
+          <figcaption>San Sebastián. Una carta así también cabe en el móvil.</figcaption>
+        </figure>
       </div>
+      <div>
       <ol class="pasos">
         <li><h3>Crea la cuenta</h3><p>Pones el nombre del local y tu correo.</p></li>
         <li><h3>Mete los platos</h3><p>Los escribes tú o subes una foto o un PDF de la carta y la IA la pasa a limpio. Lo segundo gasta créditos de IA, que se compran aparte.</p></li>
         <li><h3>Marca los alérgenos</h3><p>Plato a plato, con la ficha del proveedor delante. Esto no lo hace la IA por ti.</p></li>
         <li><h3>Imprime el QR</h3><p>Descargas el PDF y lo pones en la mesa, en la barra o en la puerta.</p></li>
       </ol>
+        <div class="qr">
+          <CodigoQr path="/ejemplo/" label="Código QR que abre la carta de ejemplo" />
+          <p>Escanéalo con el móvil y verás la carta de ejemplo como la vería un cliente.</p>
+        </div>
+      </div>
     </div>
   </section>
 
   <section class="seccion">
     <div class="marco dos dos-centro">
+      <figure class="foto">
+        <Foto name="pintxos-carteles" alt="Pinchos en una barra con los carteles escritos en español y en inglés" />
+        <figcaption>Barcelona. En esta barra los carteles van en español y en inglés. En la carta caben más.</figcaption>
+      </figure>
       <div>
         <h2>Para el turista que no sabe qué es el salmorejo</h2>
         <p class="entrada">La carta puede estar en 19 idiomas. El cliente elige el suyo y los precios son los mismos en todos.</p>
-      </div>
-      <ul class="lista sin-margen">
+      <ul class="lista">
         <li><strong>Lo traduces tú</strong><span>Escribes cada plato en los idiomas que quieras.</span></li>
         <li><strong>Lo traduce la IA</strong><span>Con créditos que compras en el panel. Dale un repaso: «ropa vieja» no son prendas usadas.</span></li>
       </ul>
+      </div>
     </div>
   </section>
 
   <div class="loza"><Preguntas items={faqs} /></div>
-  <Cierre title="Empieza por los platos que más pides" text="Mete diez, mira cómo quedan en tu móvil y sigue si te gusta. No cuesta nada y no hay que cancelar nada." />
+  <Cierre title="Empieza por los platos que más te piden" text="Mete diez, mira cómo quedan en tu móvil y sigue si te gusta. No cuesta nada y no hay que cancelar nada." />
 </Base>
 
 <style>
-  .portada { background: var(--cobalto); color: var(--blanco); }
-  .portada-dentro { display: grid; gap: 2.5rem; padding-block: clamp(2.75rem, 6vw, 4.5rem); }
-  .portada .entrada { color: #dfe7ff; font-size: clamp(1.25rem, 2.2vw, 1.4375rem); }
-  .letra { margin-top: 1rem; color: #dfe7ff; }
-  .pista { margin-top: 0.9rem; text-align: center; color: #dfe7ff; }
-  .qr { display: none; align-items: center; gap: 1.25rem; margin-top: 2.25rem; max-width: 28rem; }
+  .portada { display: grid; background: var(--almagre); color: var(--blanco); }
+  .texto { padding: clamp(2.5rem, 7vw, 5rem) var(--margen) 2.5rem; }
+  .portada .entrada { color: #ffe5da; font-size: clamp(1.25rem, 2.2vw, 1.4375rem); }
+  .letra { margin-top: 1rem; color: #ffe5da; }
+  .muestra { position: relative; padding: min(52vw, 15rem) var(--margen) 1.75rem; }
+  .muestra :global(.fondo) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  @media (max-width: 59.99rem) { .muestra :global(.fondo) { height: min(90vw, 34rem); object-position: 50% 78%; } }
+  .mesa { position: relative; }
+  .pista { width: fit-content; margin: 0.9rem auto 0; padding: 0.3rem 0.9rem; border-radius: 0.4rem; background: var(--tinta); font-size: 1.0625rem; text-align: center; }
+  .alta :global(img) { aspect-ratio: 4 / 5; }
+  .pizarra { margin-top: 2rem; }
+  .qr { display: none; align-items: center; gap: 1.25rem; margin-top: 0.75rem; padding-top: 1.75rem; border-top: 1px solid var(--junta); }
   .qr :global(svg) { flex: none; width: 8.5rem; border-radius: 0.5rem; }
   .pasos { margin: 0; padding: 0; list-style: none; counter-reset: paso; }
   .pasos li { position: relative; padding: 0 0 1.75rem 4rem; counter-increment: paso; }
   .pasos li::before { content: counter(paso); position: absolute; left: 0; top: -0.2rem; width: 2.6rem; height: 2.6rem; border-radius: 0.5rem; background: var(--cobalto); color: var(--blanco); font-family: var(--rotulo); font-weight: 800; font-size: 1.25rem; display: grid; place-items: center; }
   .pasos p { margin-top: 0.3rem; color: var(--gris); }
-  .sin-margen { margin-top: 0; }
   @media (min-width: 48rem) { .qr { display: flex; } }
   @media (min-width: 60rem) {
-    .portada-dentro { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); align-items: center; }
+    .portada { grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); min-height: 47rem; }
+    .texto { align-self: center; padding-left: max(var(--margen), calc((100vw - var(--ancho)) / 2)); padding-right: clamp(1.5rem, 3vw, 3.5rem); }
+    .texto h1 { font-size: clamp(2.6rem, 4.7vw, 4.25rem); }
+    .muestra { display: flex; align-items: center; justify-content: flex-end; padding: 2.25rem max(var(--margen), calc((100vw - var(--ancho)) / 2)) 2.25rem 0; }
+    .muestra :global(.fondo) { object-position: 0 45%; }
+    .mesa { width: 23.5rem; }
   }
 </style>
