@@ -30,12 +30,25 @@ npm test         # проверка собранного сайта, запус�
 
 `prices` в том же файле. Источник: `COUNTRIES.ES.freePro` в `myqrmenu`. Если цена меняется там, поменяйте её и здесь.
 
+## Хостинг: Cloudflare Workers
+
+Каждый сайт — отдельный Worker со статикой. Настройки в `sites/carta-servida/wrangler.jsonc`, заголовки в `public/_headers`.
+
+| Поле в Cloudflare | Значение |
+| --- | --- |
+| Project name | `carta-servida` (совпадает с `name` в `wrangler.jsonc`) |
+| Git branch | `main` |
+| Root directory | `sites/carta-servida` |
+| Build command | `npm --prefix ../.. ci && npm run build` |
+| Deploy command | `npx wrangler deploy` |
+
 ## Запуск
 
-1. Купить домен, подключить хостинг. Команда сборки `npm run build`, папка `sites/carta-servida/dist`.
-2. Дать тексты на вычитку испанцу из hostelería, юридические страницы — юристу.
-3. На хостинге поставить `SITE_INDEXABLE=true` и пересобрать. Без этой переменной на всех страницах стоит `noindex`.
-4. Добавить сайт в Search Console и отправить `/sitemap.xml`.
+1. Дать тексты на вычитку испанцу из hostelería, юридические страницы — юристу.
+2. Купить домен и привязать его к Worker.
+3. В Cloudflare добавить переменную сборки `SITE_INDEXABLE=true` и пересобрать. Без неё на всех страницах стоит `noindex`.
+4. Отключить адрес `workers.dev`: в `wrangler.jsonc` добавить `"workers_dev": false`, чтобы у сайта не было второй копии.
+5. Добавить сайт в Search Console и отправить `/sitemap.xml`.
 
 `updated` в `src/data/pages.ts` попадает в `lastmod`. Меняйте дату только вместе с текстом страницы.
 
