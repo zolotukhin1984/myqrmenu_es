@@ -12,9 +12,11 @@ interface Props {
   /** Páginas legales y 404: nunca en buscadores. */
   noindex?: boolean
   jsonLd?: Record<string, unknown>[]
+  /** false si la página ya acaba en el mosaico. */
+  greca?: boolean
 }
 
-const { title, description, noindex = false, jsonLd = [] } = Astro.props
+const { title, description, noindex = false, jsonLd = [], greca = true } = Astro.props
 const path = Astro.url.pathname
 const canonical = new URL(path, siteUrl).href
 const robots = indexable && !noindex ? 'index, follow' : 'noindex, follow'
@@ -37,7 +39,7 @@ const graph = {
     <meta name="robots" content={robots} />
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#1c3fb7" />
+    <meta name="theme-color" content="#b03a1f" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="es_ES" />
     <meta property="og:site_name" content={site.brand} />
@@ -62,7 +64,7 @@ const graph = {
       </div>
     </header>
     <main id="contenido"><slot /></main>
-    <div class="greca" aria-hidden="true"></div>
+    {greca && <div class="greca" aria-hidden="true"></div>}
     <footer class="pie">
       <div class="marco pie-dentro">
         <div>

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/Cabecera.astro'
 import Alta from '../components/Alta.astro'
 import Cierre from '../components/Cierre.astro'
 import Preguntas from '../components/Preguntas.astro'
@@ -45,12 +46,12 @@ const jsonLd = [{
   description={`Free es gratis y no caduca. Pro cuesta ${month} al mes o ${year} al año por restaurante, con IVA, e incluye pedidos desde la mesa y opiniones de clientes.`}
   jsonLd={jsonLd}
 >
-  <section class="cabecera-pagina">
-    <div class="marco">
-      <h1>Gratis, o {month} al mes si quieres pedidos</h1>
-      <p class="entrada">Dos planes. El precio es por restaurante y lleva el IVA.</p>
-    </div>
-  </section>
+  <Cabecera
+    title={`Gratis, o ${month} al mes si quieres pedidos`}
+    text="Dos planes. El precio es por restaurante y lleva el IVA."
+    foto="taberna-madrid"
+    alt="Fachada de una taberna de Madrid pintada de rojo y con carteles de azulejo"
+  />
 
   <section class="seccion">
     <div class="marco">
@@ -83,7 +84,7 @@ const jsonLd = [{
   </section>
 
   <div class="loza"><Preguntas items={faqs} title="Pagos y facturas" /></div>
-  <Cierre title="Empieza en Free" text="Monta la carta, ponla en un par de mesas y decide con lo que veas." />
+  <Cierre title="Empieza en Free" text="Monta la carta, ponla en un par de mesas y decide con lo que veas." foto="bravas-mesa" alt="Patatas bravas y un servilletero en la mesa de una terraza" />
 </Base>
 
 <style>

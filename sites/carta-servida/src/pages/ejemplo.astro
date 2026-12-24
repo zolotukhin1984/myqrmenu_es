@@ -2,12 +2,14 @@
 import Base from '../layouts/Base.astro'
 import Alta from '../components/Alta.astro'
 import CartaViva from '../components/CartaViva.astro'
+import Mosaico from '../components/Mosaico.astro'
 import CodigoQr from '../components/CodigoQr.astro'
 import { site } from '../site.config'
 ---
 <Base
   title={`Ejemplo de carta digital con QR para un bar | ${site.brand}`}
   description="Una carta digital de ejemplo con tapas, raciones y postres. Cambia el idioma, filtra por alérgenos y mira cómo la vería un cliente en su móvil."
+  greca={false}
 >
   <section class="seccion">
     <div class="marco dos">
@@ -24,6 +26,7 @@ import { site } from '../site.config'
       <CartaViva />
     </div>
   </section>
+  <Mosaico />
 </Base>
 
 <style>

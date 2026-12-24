@@ -1,8 +1,10 @@
 ---
 import Base from '../layouts/Base.astro'
+import Cabecera from '../components/Cabecera.astro'
 import Alta from '../components/Alta.astro'
 import CartaViva from '../components/CartaViva.astro'
 import Cierre from '../components/Cierre.astro'
+import Foto from '../components/Foto.astro'
 import Preguntas from '../components/Preguntas.astro'
 import { site } from '../site.config'
 
@@ -20,13 +22,14 @@ const faqs = [
   title={`Carta digital con alérgenos y filtro para el cliente | ${site.brand}`}
   description="Marca los 14 alérgenos y las trazas de cada plato. El cliente elige lo que no puede comer y la carta le señala los platos que debe evitar. Incluido en el plan gratis."
 >
-  <section class="cabecera-pagina">
-    <div class="marco">
-      <h1>Una carta que avisa a quien tiene alergia</h1>
-      <p class="entrada">Marcas los alérgenos una vez. El cliente elige lo que no puede comer y ve al momento qué platos tiene que evitar.</p>
-      <div class="botones"><Alta placement="cabecera-alergenos" /></div>
-    </div>
-  </section>
+  <Cabecera
+    title="Una carta que avisa a quien tiene alergia"
+    text="Marcas los alérgenos una vez. El cliente elige lo que no puede comer y ve al momento qué platos tiene que evitar."
+    foto="ensaladilla-anchoa"
+    alt="Tres panecillos de ensaladilla con anchoa en un plato de loza azul y blanca"
+  >
+    <div class="botones"><Alta placement="cabecera-alergenos" /></div>
+  </Cabecera>
 
   <section class="seccion loza">
     <div class="marco dos dos-centro">
@@ -53,6 +56,10 @@ const faqs = [
       <div>
         <h2>Los 14 de la lista</h2>
         <ul class="catorce">{list.map(item => <li>{item}</li>)}</ul>
+        <figure class="foto sarten">
+          <Foto name="gambas-sarten" alt="Sartén de gambas con tomate y brócoli junto a una cesta de pan" />
+          <figcaption>La sartén lleva crustáceos. El pan de al lado, gluten.</figcaption>
+        </figure>
       </div>
     </div>
   </section>
@@ -64,4 +71,5 @@ const faqs = [
 <style>
   .catorce { columns: 2; gap: 2rem; margin: 1.75rem 0 0; padding: 0; list-style: none; }
   .catorce li { break-inside: avoid; padding-block: 0.6rem; border-bottom: 1px solid var(--junta); font-weight: 500; }
+  .sarten { margin-top: 2.25rem; }
 </style>

@@ -1,0 +1,27 @@
+---
+/** Bloque a dos mitades: pared pintada con el texto y foto hasta el borde. */
+import type { FotoName } from '../data/fotos'
+import Foto from './Foto.astro'
+
+interface Props { foto: FotoName; alt: string; tono?: 'almagre' | 'cobalto'; eager?: boolean; position?: string }
+const { foto, alt, tono = 'almagre', eager = false, position = 'center' } = Astro.props
+---
+<section class:list={['partido', tono]} style={`--punto: ${position}`}>
+  <div class="mitad"><slot /></div>
+  <div class="ventana"><Foto name={foto} alt={alt} eager={eager} sizes="(min-width: 56rem) 48vw, 100vw" /></div>
+</section>
+
+<style>
+  .partido { display: grid; color: var(--blanco); }
+  .almagre { background: var(--almagre); --claro: #ffe5da; }
+  .cobalto { background: var(--cobalto); --claro: #dfe7ff; }
+  .mitad { padding: clamp(2.75rem, 7vw, 5.5rem) var(--margen); }
+  .mitad :global(.entrada) { color: var(--claro); }
+  .mitad :global(h1) { font-size: clamp(2.2rem, 4.6vw, 3.6rem); }
+  .ventana { position: relative; min-height: min(70vw, 24rem); }
+  .ventana :global(img) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: var(--punto); }
+  @media (min-width: 56rem) {
+    .partido { grid-template-columns: minmax(0, 1.08fr) minmax(0, 1fr); min-height: 27rem; }
+    .mitad { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; padding-left: max(var(--margen), calc((100vw - var(--ancho)) / 2)); padding-right: clamp(2rem, 5vw, 4.5rem); }
+  }
+</style>
