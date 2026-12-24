@@ -1,0 +1,28 @@
+---
+import Base from '../layouts/Base.astro'
+import { site } from '../site.config'
+---
+<Base
+  title={`Contacto | ${site.brand}`}
+  description="Escríbenos por correo o WhatsApp si tienes dudas con los planes, las facturas o la carta de tu restaurante."
+>
+  <section class="cabecera-pagina">
+    <div class="marco">
+      <h1>Escríbenos</h1>
+      <p class="entrada">Cuéntanos qué local tienes y qué necesitas. Contestamos en español.</p>
+    </div>
+  </section>
+  <section class="seccion">
+    <div class="marco dos">
+      <ul class="lista" style="margin-top: 0">
+        <li><strong>Correo</strong><span><a href={`mailto:${site.contact.email}`}>{site.contact.email}</a></span></li>
+        <li><strong>WhatsApp</strong><span><a href={site.contact.whatsappUrl}>{site.contact.phone}</a>. Es un número de Turquía, desde donde se lleva {site.product.name}.</span></li>
+        <li><strong>Ya tengo cuenta</strong><span>Para problemas con el panel o una factura, escribe a <a href={`mailto:${site.contact.supportEmail}`}>{site.contact.supportEmail}</a> desde el correo de la cuenta.</span></li>
+      </ul>
+      <div>
+        <h2>Cuándo contestamos</h2>
+        <p class="entrada">De {site.product.name} se encarga una sola persona. Lee todos los mensajes, pero unos días tarda más que otros. No hay soporte 24 horas.</p>
+      </div>
+    </div>
+  </section>
+</Base>

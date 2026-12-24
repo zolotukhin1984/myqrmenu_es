@@ -1,0 +1,12 @@
+---
+/** Una campana de servir dentro de la esquina de un código QR. */
+interface Props { size?: number }
+const { size = 36 } = Astro.props
+---
+<svg width={size} height={size} viewBox="0 0 40 40" aria-hidden="true">
+  <rect width="40" height="40" rx="8" fill="#ffc531" />
+  <rect x="7" y="7" width="26" height="26" rx="4" fill="none" stroke="#111a3d" stroke-width="3.6" />
+  <path d="M13 24a7 7 0 0 1 14 0Z" fill="#111a3d" />
+  <rect x="12" y="25.4" width="16" height="2.4" rx="1" fill="#111a3d" />
+  <circle cx="20" cy="15.4" r="1.7" fill="#111a3d" />
+</svg>

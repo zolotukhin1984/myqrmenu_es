@@ -1,0 +1,26 @@
+---
+import Base from '../layouts/Base.astro'
+import { site } from '../site.config'
+const { operator, contact, product, brand, domain } = site
+---
+<Base title={`Aviso legal | ${brand}`} description={`Quién está detrás de ${brand} y qué condiciones se aplican.`} noindex>
+  <section class="seccion">
+    <div class="marco prosa">
+      <h1>Aviso legal</h1>
+      <h2>Quién presta el servicio</h2>
+      <p>{domain} es la web para España de {product.name}, un servicio de {operator.name}, persona física que opera desde {operator.country}.</p>
+      <ul>
+        <li>Domicilio: {operator.address}</li>
+        <li>Correo: <a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a></li>
+        <li>Teléfono y WhatsApp: {contact.phone}</li>
+      </ul>
+      <p>No tenemos sociedad, oficina ni NIF en España.</p>
+      <h2>Qué se contrata y dónde</h2>
+      <p>En esta web no se vende nada: explica el servicio y enlaza al alta. La cuenta, los planes y los pagos están en {product.name} y se rigen por sus <a href={product.termsUrl}>condiciones para España</a>. Los pagos los gestiona Polar Software, Inc. El precio y los impuestos que valen son los que ves antes de confirmar el pago.</p>
+      <h2>Contenido de las cartas</h2>
+      <p>Cada restaurante responde de los platos, precios y alérgenos que publica. El Bar La Plazuela y su carta son un ejemplo inventado.</p>
+      <h2>Información legal en esta web</h2>
+      <p>Lo que contamos sobre alérgenos y cartas en papel es orientativo y no sustituye a un abogado ni a tu oficina de consumo. Las normas cambian y varían entre comunidades autónomas.</p>
+    </div>
+  </section>
+</Base>

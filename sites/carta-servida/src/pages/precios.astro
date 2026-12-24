@@ -1,0 +1,101 @@
+---
+import Base from '../layouts/Base.astro'
+import Alta from '../components/Alta.astro'
+import Cierre from '../components/Cierre.astro'
+import Preguntas from '../components/Preguntas.astro'
+import { formatEuro, site, siteUrl } from '../site.config'
+
+const month = formatEuro(site.prices.proMonthly)
+const year = formatEuro(site.prices.proYearly)
+
+const rows: [string, boolean, boolean][] = [
+  ['Platos, categorías y fotos sin límite', true, true],
+  ['14 alérgenos con filtro para el cliente', true, true],
+  ['QR para el local y por mesa', true, true],
+  ['Colores y fotos de archivo', true, true],
+  ['Cuántas veces se abre la carta', true, true],
+  ['Pedidos desde la mesa', false, true],
+  ['Avisos por correo y Telegram', false, true],
+  ['Opiniones: Google, Instagram o mensaje privado', false, true],
+  ['Platos más vistos, búsquedas y datos por mesa', false, true],
+  ['Más diseños para las fichas de los platos', false, true],
+]
+
+const faqs = [
+  { q: '¿El precio lleva IVA?', a: 'Sí. Lo que ves es lo que pagas. Si tu empresa tiene un NIF-IVA válido, no lo pagas al comprar: se aplica la inversión del sujeto pasivo y lo declaras tú.' },
+  { q: '¿Tendré factura?', a: 'Sí, una por cada pago, en PDF. Puedes ponerle el nombre de la empresa, el NIF y la dirección fiscal. El cobro lo gestiona Polar, el proveedor de pagos.' },
+  { q: '¿Qué son los créditos de IA?', a: 'Un saldo aparte para traducir la carta o sacarla de una foto o un PDF. Se compran en el panel y sirven con cualquiera de los dos planes. Si no usas la IA, no los necesitas.' },
+  { q: '¿Cómo cancelo Pro?', a: `Escribe a <a href="mailto:${site.contact.supportEmail}">${site.contact.supportEmail}</a> y paramos la renovación. Sigues con Pro hasta que acabe lo que ya has pagado y después vuelves a Free.` },
+  { q: 'Tengo dos locales. ¿Pago dos veces?', a: 'Pro se paga por restaurante. Puedes tener uno en Pro y otro en Free.' },
+]
+
+const jsonLd = [{
+  '@type': 'Product',
+  name: `${site.brand} Pro`,
+  description: 'Carta digital con pedidos desde la mesa, avisos, opiniones y estadísticas.',
+  brand: { '@type': 'Brand', name: site.brand },
+  offers: [
+    { '@type': 'Offer', name: 'Pro mensual', price: site.prices.proMonthly.toFixed(2), priceCurrency: 'EUR', url: `${siteUrl}/precios/`, availability: 'https://schema.org/InStock' },
+    { '@type': 'Offer', name: 'Pro anual', price: site.prices.proYearly.toFixed(2), priceCurrency: 'EUR', url: `${siteUrl}/precios/`, availability: 'https://schema.org/InStock' },
+  ],
+}]
+---
+<Base
+  title={`Precio de la carta digital: 0 € o ${month} al mes | ${site.brand}`}
+  description={`Free es gratis y no caduca. Pro cuesta ${month} al mes o ${year} al año por restaurante, con IVA, e incluye pedidos desde la mesa y opiniones de clientes.`}
+  jsonLd={jsonLd}
+>
+  <section class="cabecera-pagina">
+    <div class="marco">
+      <h1>Gratis, o {month} al mes si quieres pedidos</h1>
+      <p class="entrada">Dos planes. El precio es por restaurante y lleva el IVA.</p>
+    </div>
+  </section>
+
+  <section class="seccion">
+    <div class="marco">
+      <table>
+        <caption class="oculto">Comparación de Free y Pro</caption>
+        <thead>
+          <tr>
+            <td></td>
+            <th scope="col"><span class="plan">Free</span><span class="cifra">0 €</span><span class="periodo">sin fecha de fin</span></th>
+            <th scope="col"><span class="plan">Pro</span><span class="cifra">{month}</span><span class="periodo">al mes, o {year} al año</span></th>
+          </tr>
+        </thead>
+        <tbody>
+          {rows.map(([name, free, pro]) => (
+            <tr>
+              <th scope="row">{name}</th>
+              <td class={free ? 'si' : 'no'}>{free ? 'Sí' : 'No'}</td>
+              <td class={pro ? 'si' : 'no'}>{pro ? 'Sí' : 'No'}</td>
+            </tr>
+          ))}
+          <tr><th scope="row">Traducir o importar la carta con IA</th><td colspan="2">Con créditos, aparte</td></tr>
+        </tbody>
+      </table>
+      <div class="botones">
+        <Alta placement="plan-free" class="boton" />
+        <Alta placement="plan-pro" intent="pro" class="boton boton-azul">Crear cuenta para Pro</Alta>
+      </div>
+      <p class="nota">Todas las cuentas empiezan en Free. Pro se activa después, desde el panel. Si pagas el año entero, son diez meses en vez de doce.</p>
+    </div>
+  </section>
+
+  <div class="loza"><Preguntas items={faqs} title="Pagos y facturas" /></div>
+  <Cierre title="Empieza en Free" text="Monta la carta, ponla en un par de mesas y decide con lo que veas." />
+</Base>
+
+<style>
+  table { width: 100%; max-width: 56rem; border-collapse: collapse; }
+  th, td { padding: 0.85rem 0.6rem; border-bottom: 1px solid var(--junta); text-align: center; vertical-align: top; }
+  tbody th { padding-left: 0; text-align: left; font-weight: 500; line-height: 1.3; }
+  thead th { width: 27%; border-bottom: 3px solid var(--tinta); }
+  thead td { border-bottom: 3px solid var(--tinta); }
+  .plan, .cifra, .periodo { display: block; font-family: var(--rotulo); }
+  .plan { font-weight: 700; color: var(--cobalto); }
+  .cifra { font-weight: 800; font-stretch: 112%; font-size: clamp(1.4rem, 4.6vw, 2.5rem); line-height: 1.15; letter-spacing: -0.02em; white-space: nowrap; }
+  .periodo { font-family: var(--texto); font-weight: 400; font-size: 1rem; line-height: 1.25; color: var(--gris); }
+  .si { font-weight: 700; }
+  .no { color: var(--gris); }
+</style>

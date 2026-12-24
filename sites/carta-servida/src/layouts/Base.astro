@@ -1,0 +1,130 @@
+---
+import '../styles/global.css'
+import Marca from '../components/Marca.astro'
+import Alta from '../components/Alta.astro'
+import { nav } from '../data/pages'
+import { indexable } from '../lib/indexable'
+import { site, siteUrl } from '../site.config'
+
+interface Props {
+  title: string
+  description: string
+  /** Páginas legales y 404: nunca en buscadores. */
+  noindex?: boolean
+  jsonLd?: Record<string, unknown>[]
+}
+
+const { title, description, noindex = false, jsonLd = [] } = Astro.props
+const path = Astro.url.pathname
+const canonical = new URL(path, siteUrl).href
+const robots = indexable && !noindex ? 'index, follow' : 'noindex, follow'
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${siteUrl}/#website`, url: `${siteUrl}/`, name: site.brand, inLanguage: 'es-ES', publisher: { '@id': 'https://myqrmenu.app/#organization' } },
+    { '@type': 'Organization', '@id': 'https://myqrmenu.app/#organization', name: site.product.name, url: 'https://myqrmenu.app' },
+    ...jsonLd,
+  ],
+}
+---
+<!doctype html>
+<html lang="es-ES">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="robots" content={robots} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <meta name="theme-color" content="#1c3fb7" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="es_ES" />
+    <meta property="og:site_name" content={site.brand} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={`${siteUrl}/og.png`} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={JSON.stringify(graph).replaceAll('<', '\\u003c')} />
+  </head>
+  <body>
+    <a class="saltar" href="#contenido">Ir al contenido</a>
+    <header class="barra">
+      <div class="marco barra-dentro">
+        <a class="nombre" href="/"><Marca /><span>{site.brand}</span></a>
+        <nav aria-label="Principal">
+          {nav.map(item => <a href={item.href} aria-current={path === item.href ? 'page' : undefined}>{item.label}</a>)}
+        </nav>
+        <Alta placement="cabecera" class="boton barra-boton">Crear carta</Alta>
+      </div>
+    </header>
+    <main id="contenido"><slot /></main>
+    <div class="greca" aria-hidden="true"></div>
+    <footer class="pie">
+      <div class="marco pie-dentro">
+        <div>
+          <p class="pie-nombre">{site.brand}</p>
+          <p>La carta digital de {site.product.name} para bares y restaurantes de España. La cuenta y el panel son de {site.product.name}.</p>
+        </div>
+        <nav aria-label="Páginas">
+          {nav.map(item => <a href={item.href}>{item.label}</a>)}
+        </nav>
+        <nav aria-label="Información">
+          <a href="/contacto/">Contacto</a>
+          <a href="/aviso-legal/">Aviso legal</a>
+          <a href="/privacidad/">Privacidad</a>
+          <a href={site.product.loginUrl}>Entrar en mi cuenta</a>
+        </nav>
+      </div>
+    </footer>
+    <script>
+      // Si la visita trae su propia campaña, el alta la conserva. No se guarda nada en el navegador.
+      const keys = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'gclid', 'gbraid', 'wbraid']
+      const incoming = new URLSearchParams(location.search)
+      const tagged = keys.filter(key => incoming.get(key))
+
+      if (tagged.length > 0) {
+        document.querySelectorAll<HTMLAnchorElement>('a[data-alta]').forEach((link) => {
+          const url = new URL(link.href)
+          keys.forEach(key => url.searchParams.delete(key))
+          tagged.forEach(key => url.searchParams.set(key, incoming.get(key)!))
+          link.href = url.href
+        })
+
+        // La campaña acompaña a la persona de una página a otra del sitio.
+        document.querySelectorAll<HTMLAnchorElement>('a[href^="/"]').forEach((link) => {
+          const url = new URL(link.href)
+          tagged.forEach(key => url.searchParams.set(key, incoming.get(key)!))
+          link.href = url.href
+        })
+      }
+    </script>
+  </body>
+</html>
+
+<style>
+  .saltar { position: absolute; left: 1rem; top: -4rem; z-index: 10; padding: 0.6rem 1rem; background: var(--yema); color: var(--tinta); }
+  .saltar:focus { top: 1rem; }
+  .barra { background: var(--blanco); }
+  .barra-dentro { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.75rem; padding-block: 0.8rem; }
+  .nombre { display: inline-flex; align-items: center; gap: 0.65rem; margin-right: auto; color: var(--tinta); font-family: var(--rotulo); font-weight: 800; font-stretch: 112%; font-size: 1.1875rem; letter-spacing: -0.02em; text-decoration: none; }
+  .barra nav { display: flex; gap: 1.4rem; }
+  .barra nav a { padding-block: 0.4rem; color: var(--tinta); text-decoration: none; white-space: nowrap; }
+  .barra nav a:hover, .barra nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-decoration-color: var(--yema); }
+  .barra :global(.barra-boton) { min-height: 2.75rem; padding: 0.45rem 1.1rem; font-size: 1rem; }
+  @media (max-width: 62rem) {
+    .barra nav { order: 3; width: calc(100% + 2 * var(--margen)); margin-inline: calc(-1 * var(--margen)); padding-inline: var(--margen); overflow-x: auto; scrollbar-width: none; }
+    .barra nav::-webkit-scrollbar { display: none; }
+  }
+  .pie { background: var(--noche); color: #dfe7ff; padding-block: 3rem 3.5rem; }
+  .pie-dentro { display: grid; gap: 2rem; }
+  .pie-dentro > div { max-width: 26rem; }
+  .pie-nombre { font-family: var(--rotulo); font-weight: 800; font-stretch: 112%; font-size: 1.25rem; color: var(--blanco); margin-bottom: 0.5rem; }
+  .pie nav { display: grid; gap: 0.2rem; align-content: start; }
+  .pie a { color: inherit; padding-block: 0.25rem; text-decoration: none; }
+  .pie a:hover { text-decoration: underline; }
+  @media (min-width: 48rem) { .pie-dentro { grid-template-columns: 2fr 1fr 1fr; } }
+</style>

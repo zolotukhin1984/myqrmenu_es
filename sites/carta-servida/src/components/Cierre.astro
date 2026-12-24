@@ -1,0 +1,18 @@
+---
+import Alta from './Alta.astro'
+interface Props { title: string; text: string }
+const { title, text } = Astro.props
+---
+<section class="cierre">
+  <div class="marco">
+    <h2>{title}</h2>
+    <p class="entrada">{text}</p>
+    <div class="botones"><Alta placement="final" /><a class="boton boton-liso" href="/contacto/">Preguntar algo antes</a></div>
+  </div>
+</section>
+
+<style>
+  .cierre { background: var(--cobalto); color: var(--blanco); padding-block: var(--aire); }
+  .cierre h2 { max-width: 20ch; }
+  .cierre .entrada { color: #dfe7ff; }
+</style>

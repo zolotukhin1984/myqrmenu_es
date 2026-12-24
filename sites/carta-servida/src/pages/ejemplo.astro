@@ -1,0 +1,37 @@
+---
+import Base from '../layouts/Base.astro'
+import Alta from '../components/Alta.astro'
+import CartaViva from '../components/CartaViva.astro'
+import CodigoQr from '../components/CodigoQr.astro'
+import { site } from '../site.config'
+---
+<Base
+  title={`Ejemplo de carta digital con QR para un bar | ${site.brand}`}
+  description="Una carta digital de ejemplo con tapas, raciones y postres. Cambia el idioma, filtra por alérgenos y mira cómo la vería un cliente en su móvil."
+>
+  <section class="seccion">
+    <div class="marco dos">
+      <div class="lado">
+        <h1>Ejemplo de carta digital para un bar</h1>
+        <p class="entrada">Bar La Plazuela no existe, pero su carta funciona. Cambia el idioma y marca lo que no puedes comer.</p>
+        <p class="nota">Esto es una maqueta sencilla. Si quieres ver una carta hecha con el servicio de verdad, <a href={site.product.liveDemoUrl}>abre la pizzería de demostración</a>.</p>
+        <div class="botones"><Alta placement="ejemplo" class="boton boton-azul">Hacer la mía gratis</Alta></div>
+        <div class="movil">
+          <CodigoQr path="/ejemplo/" label="Código QR de esta página" />
+          <p>¿Estás en el ordenador? Escanéalo y ábrela en el móvil.</p>
+        </div>
+      </div>
+      <CartaViva />
+    </div>
+  </section>
+</Base>
+
+<style>
+  h1 { font-size: clamp(2.1rem, 4.6vw, 3.25rem); }
+  .movil { display: none; }
+  @media (min-width: 56rem) {
+    .movil { display: flex; align-items: center; gap: 1.25rem; margin-top: 2.5rem; max-width: 24rem; color: var(--gris); }
+    .movil :global(svg) { flex: none; width: 8rem; }
+  }
+  @media (max-width: 55.99rem) { .lado .nota { order: 2; } }
+</style>

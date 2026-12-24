@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro'
+import { site } from '../site.config'
+const { operator, contact, product, brand } = site
+---
+<Base title={`Privacidad | ${brand}`} description="Qué datos trata esta web y cómo ejercer tus derechos." noindex>
+  <section class="seccion">
+    <div class="marco prosa">
+      <h1>Privacidad</h1>
+      <p>Esta web no usa cookies, no tiene formularios y no lleva herramientas de analítica ni de publicidad. Por eso no verás un aviso de cookies.</p>
+      <h2>Responsable</h2>
+      <p>{operator.name}, {operator.address}. Correo: <a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>.</p>
+      <h2>Qué datos se tratan</h2>
+      <ul>
+        <li><b>Datos técnicos.</b> El servidor que aloja la web recibe tu dirección IP y los datos básicos de la petición para enviarte la página y protegerla de ataques. La base es el interés legítimo en que la web funcione y sea segura.</li>
+        <li><b>Tus mensajes.</b> Si nos escribes, usamos tu correo o tu teléfono para contestarte.</li>
+        <li><b>Origen de la visita.</b> Si pulsas «Crear mi carta», el enlace lleva a {product.name} la página desde la que vienes y, si la había, la campaña del anuncio. No incluye tu nombre ni tu correo.</li>
+      </ul>
+      <h2>Cuando creas una cuenta</h2>
+      <p>A partir de ahí se aplica la <a href={product.privacyUrl}>política de privacidad de {product.name} para España</a>, que explica los proveedores, los plazos y las transferencias fuera de la Unión Europea.</p>
+      <h2>Tus derechos</h2>
+      <p>Puedes pedir acceso, rectificación, supresión, oposición, limitación y portabilidad en <a href={`mailto:${contact.supportEmail}`}>{contact.supportEmail}</a>. También puedes reclamar ante la Agencia Española de Protección de Datos.</p>
+    </div>
+  </section>
+</Base>
