@@ -41,6 +41,7 @@ npm test         # проверка собранного сайта, запус�
 | Root directory | `sites/carta-servida` |
 | Build command | `npm --prefix ../.. ci && npm run build` |
 | Deploy command | `npx wrangler deploy` |
+| Preview command | `npx wrangler preview` (нужен блок `previews` в `wrangler.jsonc`) |
 
 ## Запуск
 
