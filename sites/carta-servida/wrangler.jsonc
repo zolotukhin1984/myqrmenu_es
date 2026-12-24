@@ -3,6 +3,10 @@
   // Имя должно совпадать с именем Worker в панели Cloudflare.
   "name": "carta-servida",
   "compatibility_date": "2026-12-01",
+  // Основной сайт живёт на своём домене. Без этой строки каждая публикация снова включает копию на workers.dev.
+  "workers_dev": false,
+  // Адреса предпросмотра веток остаются.
+  "preview_urls": true,
   // Пустой блок обязателен: без него падает `wrangler preview`, то есть сборка любой ветки и PR.
   "previews": {},
   "assets": {
